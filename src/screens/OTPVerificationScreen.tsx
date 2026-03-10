@@ -2,8 +2,9 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import type { RootStackParamList } from '../../App';
-import OTPInput from '../components/OTPInput';
+import OTPInput from '../components/UI/OTPInput';
 import { Colors } from '../constants/colors';
+import { Fonts } from '../constants/fonts';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'OTPVerification'>;
 
@@ -69,19 +70,20 @@ const styles = StyleSheet.create({
     },
     title: {
         fontSize: 28,
-        fontWeight: 'bold',
+        fontFamily: Fonts.bold,
         color: Colors.text,
         marginBottom: 12,
     },
     subtitle: {
         fontSize: 15,
+        fontFamily: Fonts.regular,
         color: Colors.textSecondary,
         marginBottom: 36,
         lineHeight: 22,
     },
     phoneNumber: {
         color: Colors.text,
-        fontWeight: '600',
+        fontFamily: Fonts.semiBold,
     },
     otpContainer: {
         marginBottom: 32,
@@ -98,6 +100,6 @@ const styles = StyleSheet.create({
     buttonText: {
         color: Colors.background,
         fontSize: 16,
-        fontWeight: '700',
+        fontFamily: Fonts.bold,
     },
 });

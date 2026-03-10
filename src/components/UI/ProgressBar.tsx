@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View, type ViewProps } from 'react-native';
-import { Colors } from '../constants/colors';
+import { Colors } from '../../constants/colors';
 
 interface ProgressBarProps extends ViewProps {
     /** Progress value between 0 and 1 */

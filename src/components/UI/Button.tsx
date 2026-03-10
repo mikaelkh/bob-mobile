@@ -6,7 +6,8 @@ import {
     TouchableOpacity,
     type TouchableOpacityProps,
 } from 'react-native';
-import { Colors } from '../constants/colors';
+import { Colors } from '../../constants/colors';
+import { Fonts } from '../../constants/fonts';
 
 type ButtonVariant = 'primary';
 
@@ -48,7 +49,7 @@ const styles = StyleSheet.create({
     },
     text: {
         fontSize: 16,
-        fontWeight: '600',
+        fontFamily: Fonts.semiBold,
     },
     primaryText: {
         color: '#000000',

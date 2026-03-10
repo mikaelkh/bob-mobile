@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View, type ViewStyle } from 'react-native';
-import { Colors } from '../constants/colors';
+import { Colors } from '../../constants/colors';
+import { Fonts } from '../../constants/fonts';
 
 export interface Country {
     countryCode: string;
@@ -59,6 +60,7 @@ const styles = StyleSheet.create({
     },
     code: {
         fontSize: 16,
+        fontFamily: Fonts.regular,
         color: Colors.placeholder,
     },
 });

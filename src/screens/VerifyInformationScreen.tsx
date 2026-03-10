@@ -2,6 +2,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import type { RootStackParamList } from '../../App';
+import { Fonts } from '../constants/fonts';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'VerifyInformation'>;
 
@@ -28,7 +29,7 @@ const styles = StyleSheet.create({
     },
     title: {
         fontSize: 24,
-        fontWeight: 'bold',
+        fontFamily: Fonts.bold,
         marginBottom: 32,
     },
     button: {
@@ -40,6 +41,6 @@ const styles = StyleSheet.create({
     buttonText: {
         color: '#fff',
         fontSize: 16,
-        fontWeight: '600',
+        fontFamily: Fonts.semiBold,
     },
 });

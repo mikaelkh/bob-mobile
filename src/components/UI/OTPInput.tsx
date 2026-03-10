@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
+import { Fonts } from '../../constants/fonts';
 import Input from './Input';
 
 interface OTPInputProps {
@@ -74,7 +75,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 0,
         textAlign: 'center',
         fontSize: 22,
-        fontWeight: '600',
+        fontFamily: Fonts.semiBold,
         borderRadius: 12,
     },
 });
