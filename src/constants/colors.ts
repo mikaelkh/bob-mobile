@@ -1,0 +1,17 @@
+export const Colors = {
+    primary: '#ffda20',
+    secondary: '#5856D6',
+    background: '#1B191A',
+    surface: '#F2F2F7',
+    text: 'white',
+    textSecondary: '#8E8E93',
+    border: '#FFFFFF1A',
+    borderFocused: '#FFFFFFCC',
+    inputBackground: '#FFFFFF0D',
+    placeholder: '#FFFFFF99',
+    error: '#FF3B30',
+    success: '#34C759',
+    warning: '#FF9500',
+    progressFill: '#FFDB01',
+    progressBackground: '#FFFFFF1A',
+};
