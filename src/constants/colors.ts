@@ -1,8 +1,6 @@
 export const Colors = {
     primary: '#ffda20',
-    secondary: '#5856D6',
     background: '#1B191A',
-    surface: '#F2F2F7',
     text: '#ffffff',
     textSecondary: '#8E8E93',
     textTertiary: '#A8A8A8',
@@ -11,8 +9,6 @@ export const Colors = {
     inputBackground: '#262525',
     placeholder: '#FFFFFF99',
     error: '#FF3B30',
-    success: '#34C759',
-    warning: '#FF9500',
     progressFill: '#FFDB01',
     progressBackground: '#FFFFFF1A',
     secondaryBackground: '#262626',
