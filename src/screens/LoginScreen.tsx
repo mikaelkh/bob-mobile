@@ -1,21 +1,23 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { all, findOne } from 'country-codes-list';
 import { LinearGradient } from 'expo-linear-gradient';
-import React, { useMemo, useState } from 'react';
+import { AsYouType, isValidPhoneNumber, type CountryCode } from 'libphonenumber-js';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
     Dimensions,
     Image,
     StatusBar,
     StyleSheet,
     Text,
+    TextInput,
     TouchableOpacity,
     View
 } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import type { RootStackParamList } from '../../App';
-import ArrowIcon from '../../assets/svgs/ArrowIcon';
 import HelpIcon from '../../assets/svgs/HelpIcon';
 import SelectBottomSheet from '../components/Sheets/SelectBottomSheet';
+import BackButton from '../components/UI/BackButton';
 import CountryCodePicker, {
     type Country,
 } from '../components/UI/CountryCodePicker';
@@ -25,6 +27,7 @@ import { Colors } from '../constants/colors';
 import { Fonts } from '../constants/fonts';
 import { Layout } from '../constants/layout';
 import { Typography } from '../constants/typography';
+import type { RootStackParamList } from '../navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Login'>;
 
@@ -37,8 +40,27 @@ const IMAGE_HEIGHT = 270;
 export default function LoginScreen({ navigation }: Props) {
     const insets = useSafeAreaInsets();
     const [phone, setPhone] = useState('');
+    const [formattedPhone, setFormattedPhone] = useState('');
     const [country, setCountry] = useState<Country>(defaultCountry);
     const [showCountryPicker, setShowCountryPicker] = useState(false);
+    const [phoneError, setPhoneError] = useState('');
+    const phoneInputRef = useRef<TextInput>(null);
+
+    const handlePhoneChange = useCallback((text: string) => {
+        let digits = text.replace(/[^\d]/g, '');
+
+        // If the text got shorter (user is deleting) but the digit count
+        // didn't change, a formatting character (e.g. parenthesis) was removed.
+        // Drop one more digit so the deletion feels natural.
+        if (text.length < formattedPhone.length && digits.length === phone.length && digits.length > 0) {
+            digits = digits.slice(0, -1);
+        }
+
+        setPhone(digits);
+        if (phoneError) setPhoneError('');
+        const formatter = new AsYouType(country.countryCode as CountryCode);
+        setFormattedPhone(formatter.input(digits));
+    }, [country.countryCode, formattedPhone, phone]);
 
     const countryRenderItem = useMemo(
         () => (item: Country) => (
@@ -60,35 +82,15 @@ export default function LoginScreen({ navigation }: Props) {
     return (
         <View style={styles.container}>
             <StatusBar barStyle="light-content" />
-            {/* ── Background image section ── */}
-            <View style={styles.imageWrapper}>
-                <Image
-                    source={require('../../assets/images/bg-login.webp')}
-                    style={styles.bgImage}
-                    resizeMode="stretch"
 
-                />
-                {/* Gradient fade at bottom of image */}
 
-                {/* TODO check the linear gradient */}
-                <LinearGradient
-                    colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.3)']}
-                    style={styles.imageFade}
-                />
-            </View>
 
-            {/* ── Header ── */}
+            {/* ── Header (stays fixed) ── */}
             <View style={[styles.header, { paddingTop: insets.top }]}>
-                <TouchableOpacity
-                    onPress={() => navigation.goBack()}
-                    style={styles.headerButton}
-                    activeOpacity={0.7}
-                >
-                    <ArrowIcon width={24} height={24} color="white" dir="left" />
-                </TouchableOpacity>
+                <BackButton disabled />
 
                 <TouchableOpacity
-                    style={[styles.headerButton, styles.helpButton]}
+                    style={styles.headerButton}
                     activeOpacity={1}
                     disabled
                 >
@@ -96,50 +98,86 @@ export default function LoginScreen({ navigation }: Props) {
                 </TouchableOpacity>
             </View>
 
-            {/* ── Content area ── */}
-            <View style={styles.content}>
-                {/* ── Dots pattern overlay ── */}
-                <View pointerEvents='none' style={styles.dotsPattern}>
+            {/* ── Dots pattern overlay ── */}
+            <View pointerEvents='none' style={styles.dotsPattern}>
+                <Image
+                    source={require('../../assets/images/bg-dots-pattern.png')}
+                    style={{ width: '100%', height: '100%' }}
+                    resizeMode='cover'
+                />
+            </View>
+
+            {/* ── Entire scrollable layout ── */}
+            <KeyboardAwareScrollView
+                style={{ flex: 1 }}
+                contentContainerStyle={styles.scrollContent}
+                bottomOffset={phoneError ? 170 : 150}
+                keyboardShouldPersistTaps="handled"
+                bounces={false}
+                overScrollMode="never"
+            >
+                {/* ── Background image section ── */}
+                <View style={styles.imageWrapper}>
                     <Image
-                        source={require('../../assets/images/bg-dots-pattern.png')}
-                        style={{ width: '100%', height: '100%' }}
-                        resizeMode='cover'
+                        source={require('../../assets/images/bg-login.webp')}
+                        style={styles.bgImage}
+                        resizeMode="stretch"
+                    />
+                    <LinearGradient
+                        colors={['rgba(27,25,26,0)', '#1B191A']}
+                        locations={[0, 0.4659]}
+                        style={styles.imageFade}
                     />
                 </View>
-                <Text style={styles.welcomeTitle}>Welcome To BOB Finance</Text>
-                <Text style={styles.subtitle}>
-                    Please enter your mobile number to login into your account or
-                    start your registration process
-                </Text>
 
-                <View style={styles.phoneRow}>
-                    <CountryCodePicker
-                        country={country}
-                        onPress={() => setShowCountryPicker(true)}
-                    />
-                    <Input
-                        placeholder="Enter your phone"
-                        keyboardType="phone-pad"
-                        value={phone}
-                        onChangeText={setPhone}
-                        style={styles.phoneInput}
-                    />
-                </View>
-            </View>
-
-            {/* ── Footer ── */}
-            <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
-                <View style={styles.footerTextContainer}>
-                    <Text style={styles.footerText}>
-                        Having trouble getting in?{' '}
+                {/* ── Content area ── */}
+                <View style={styles.content}>
+                    {/* Rounded corner cap over the image */}
+                    <View style={styles.contentTop} />
+                    <Text style={styles.welcomeTitle}>Welcome To BOB Finance</Text>
+                    <Text style={styles.subtitle}>
+                        Please enter your mobile number to login into your account or
+                        start your registration process
                     </Text>
-                    <TouchableOpacity activeOpacity={0.8}>
-                        <Text style={styles.footerLink}>Get Help</Text>
-                    </TouchableOpacity>
-                </View>
 
-                <NextButton onPress={() => navigation.navigate('OTPVerification')} />
-            </View>
+                    <View style={styles.phoneRow}>
+                        <CountryCodePicker
+                            country={country}
+                            onPress={() => setShowCountryPicker(true)}
+                        />
+                        <Input
+                            placeholder="Enter your phone"
+                            keyboardType="phone-pad"
+                            value={formattedPhone}
+                            onChangeText={handlePhoneChange}
+                            ref={phoneInputRef}
+                            containerStyle={styles.phoneInput}
+                            error={phoneError || undefined}
+                        />
+                    </View>
+
+                    {/* ── Footer ── */}
+                    <View style={[styles.footer, { paddingBottom: insets.bottom }]}>
+                        <View style={styles.footerTextContainer}>
+                            <Text style={styles.footerText}>
+                                Having trouble getting in?{' '}
+                            </Text>
+                            <TouchableOpacity activeOpacity={0.8}>
+                                <Text style={styles.footerLink}>Get Help</Text>
+                            </TouchableOpacity>
+                        </View>
+
+                        <NextButton onPress={() => {
+                            const fullNumber = `+${country.countryCallingCode}${phone}`;
+                            if (!isValidPhoneNumber(fullNumber, country.countryCode as CountryCode)) {
+                                setPhoneError('Invalid phone number');
+                                return;
+                            }
+                            navigation.navigate('OTPVerification', { phoneNumber: fullNumber, countryCode: country.countryCode });
+                        }} />
+                    </View>
+                </View>
+            </KeyboardAwareScrollView>
 
             {/* ── Country picker bottom sheet ── */}
             <SelectBottomSheet<Country>
@@ -158,6 +196,7 @@ export default function LoginScreen({ navigation }: Props) {
                 onSelect={(selected) => {
                     setCountry(selected);
                     setShowCountryPicker(false);
+                    setTimeout(() => phoneInputRef.current?.focus(), 300);
                 }}
                 onClose={() => setShowCountryPicker(false)}
             />
@@ -181,28 +220,26 @@ const styles = StyleSheet.create({
     },
     bgImage: {
         width: SCREEN_WIDTH,
-        // height: IMAGE_HEIGHT * 1.6,
         position: 'absolute',
         top: 74,
-        transform: [{ translateY: -(IMAGE_HEIGHT) / 2 }], // 
+        transform: [{ translateY: -(IMAGE_HEIGHT) / 2 }],
     },
     imageFade: {
         position: 'absolute',
         left: 0,
         right: 0,
+        top: 188,
         bottom: 0,
-        height: 50,
+        height: 393,
     },
 
     /* ── Dots pattern ── */
     dotsPattern: {
         position: 'absolute',
-        left: -308,
-        bottom: 10,
+        left: -311,
+        top: 287,
         width: 514,
         height: 514,
-        zIndex: 0,
-        // backgroundColor: 'red',
     },
 
     /* ── Header ── */
@@ -218,25 +255,33 @@ const styles = StyleSheet.create({
         zIndex: 10,
     },
     headerButton: {
-        width: 44,
-        height: 44,
+        width: 38,
+        height: 38,
         alignItems: 'center',
         justifyContent: 'center',
     },
-    helpButton: {
-        opacity: 0.5,
+
+    /* ── Scroll content ── */
+    scrollContent: {
+        flexGrow: 1,
     },
 
     /* ── Content ── */
     content: {
-        flex: 1,
         paddingHorizontal: Layout.screenPaddingHorizontal,
         paddingTop: 44,
+        marginTop: -24,
+        flexGrow: 1,
+    },
+    contentTop: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        height: 44,
         backgroundColor: Colors.background,
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
-        marginTop: -24,
-        zIndex: 5,
     },
     welcomeTitle: {
         ...Typography.h1,
@@ -264,8 +309,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        paddingHorizontal: Layout.screenPaddingHorizontal,
-        paddingTop: 16,
+        marginTop: 65,
     },
     footerTextContainer: {
         flexDirection: 'row',
@@ -298,10 +342,10 @@ const styles = StyleSheet.create({
     countryName: {
         flex: 1,
         fontSize: 16,
-        color: '#FFFFFF',
+        color: Colors.text,
     },
     callingCode: {
         fontSize: 16,
-        color: '#8E8E93',
+        color: Colors.textSecondary,
     },
 });

@@ -20,13 +20,13 @@ export default function ProgressBar({ progress, style, ...rest }: ProgressBarPro
 const styles = StyleSheet.create({
     track: {
         height: 10,
-        borderRadius: 5,
+        borderRadius: 100,
         backgroundColor: Colors.progressBackground,
         overflow: 'hidden',
     },
     fill: {
         height: '100%',
-        borderRadius: 5,
+        borderRadius: 100,
         backgroundColor: Colors.progressFill,
     },
 });

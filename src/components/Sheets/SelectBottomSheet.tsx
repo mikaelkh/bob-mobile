@@ -6,6 +6,7 @@ import {
 } from '@gorhom/bottom-sheet';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors } from '../../constants/colors';
 import { Fonts } from '../../constants/fonts';
 
@@ -32,6 +33,8 @@ interface SelectBottomSheetProps<T> {
     snapPoints?: string[];
     /** Whether to show the search input (default: true) */
     searchable?: boolean;
+    /** Whether to center the option text */
+    centerOptions?: boolean;
 }
 
 export default function SelectBottomSheet<T>({
@@ -46,9 +49,11 @@ export default function SelectBottomSheet<T>({
     filterFn,
     snapPoints: customSnapPoints,
     searchable = true,
+    centerOptions = false,
 }: SelectBottomSheetProps<T>) {
     const bottomSheetRef = useRef<BottomSheetModal>(null);
     const [search, setSearch] = useState('');
+    const insets = useSafeAreaInsets();
 
     const snapPoints = useMemo(
         () => customSnapPoints ?? ['70%', '90%'],
@@ -98,13 +103,13 @@ export default function SelectBottomSheet<T>({
     const renderRow = useCallback(
         ({ item }: { item: T }) => (
             <TouchableOpacity
-                style={styles.row}
+                style={[styles.row, centerOptions && { justifyContent: 'center' }]}
                 onPress={() => handleSelect(item)}
             >
                 {renderItem(item)}
             </TouchableOpacity>
         ),
-        [handleSelect, renderItem]
+        [handleSelect, renderItem, centerOptions]
     );
 
     return (
@@ -112,9 +117,12 @@ export default function SelectBottomSheet<T>({
             ref={bottomSheetRef}
             index={0}
             snapPoints={snapPoints}
+            topInset={insets.top}
             enablePanDownToClose
             enableOverDrag={true}
             enableDynamicSizing={false}
+            // keyboardBehavior="interactive"
+            // keyboardBlurBehavior="restore"
             onDismiss={handleDismiss}
             backgroundStyle={styles.sheetBackground}
             handleIndicatorStyle={styles.handleIndicator}
@@ -143,11 +151,15 @@ export default function SelectBottomSheet<T>({
                 keyExtractor={keyExtractor}
                 renderItem={renderRow}
                 keyboardShouldPersistTaps="handled"
-                ItemSeparatorComponent={() => <View style={styles.separator} />}
+                ItemSeparatorComponent={Separator}
+                contentContainerStyle={{ paddingBottom: insets.bottom }}
+                showsVerticalScrollIndicator={false}
             />
         </BottomSheetModal>
     );
 }
+
+const Separator = () => <View style={styles.separator} />;
 
 const styles = StyleSheet.create({
     sheetBackground: {

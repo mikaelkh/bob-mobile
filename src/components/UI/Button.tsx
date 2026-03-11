@@ -52,6 +52,6 @@ const styles = StyleSheet.create({
         fontFamily: Fonts.semiBold,
     },
     primaryText: {
-        color: '#000000',
+        color: Colors.buttonText,
     },
 });

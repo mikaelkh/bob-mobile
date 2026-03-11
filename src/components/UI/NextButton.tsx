@@ -2,6 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import { StyleSheet, TouchableOpacity, View, type TouchableOpacityProps } from 'react-native';
 import DoubleChevronIcon from '../../../assets/svgs/DoubleChevronIcon';
+import { Colors } from '../../constants/colors';
 
 interface NextButtonProps extends TouchableOpacityProps { }
 
@@ -44,7 +45,7 @@ const styles = StyleSheet.create({
         width: 48,
         height: 48,
         borderRadius: 24,
-        backgroundColor: '#2f2e30',
+        backgroundColor: Colors.buttonBackground,
         alignItems: 'center',
         justifyContent: 'center',
     },

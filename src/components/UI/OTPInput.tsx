@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
+import { Colors } from '../../constants/colors';
 import { Fonts } from '../../constants/fonts';
 import Input from './Input';
 
@@ -13,32 +14,47 @@ export default function OTPInput({ value, onChange, length = 6 }: OTPInputProps)
     const inputRefs = useRef<Array<TextInput | null>>(Array(length).fill(null));
 
     const handleChangeText = (text: string, index: number) => {
-        // Reject non-digits
+        // Handle paste: if multiple digits, fill from current index
+        const digits = text.replace(/[^0-9]/g, '');
+        if (digits.length > 1) {
+            const newValue = [...value];
+            for (let i = 0; i < digits.length && index + i < length; i++) {
+                newValue[index + i] = digits[i];
+            }
+            onChange(newValue);
+            const nextIndex = Math.min(index + digits.length, length - 1);
+            inputRefs.current[nextIndex]?.focus();
+            return;
+        }
+
+        // Reject non-digits (single char)
         if (text && !/^[0-9]$/.test(text)) return;
 
-        if (!text && index > 0) {
-            // Backspace: clear current and go back
-            const newValue = [...value];
-            newValue[index] = '';
-            onChange(newValue);
-            inputRefs.current[index - 1]?.focus();
-        } else {
-            // Type digit or clear first field
-            const newValue = [...value];
-            newValue[index] = text;
-            onChange(newValue);
-            if (text && index < length - 1) {
-                inputRefs.current[index + 1]?.focus();
-            }
+        // Empty text means field was cleared (backspace handled in onKeyPress)
+        if (!text) return;
+
+        // Type digit: update value and advance
+        const newValue = [...value];
+        newValue[index] = text;
+        onChange(newValue);
+        if (index < length - 1) {
+            inputRefs.current[index + 1]?.focus();
         }
     };
 
     const handleKeyPress = (e: any, index: number) => {
-        if (e.nativeEvent.key === 'Backspace' && !value[index] && index > 0) {
+        if (e.nativeEvent.key === 'Backspace') {
             const newValue = [...value];
-            newValue[index] = '';
-            onChange(newValue);
-            inputRefs.current[index - 1]?.focus();
+            if (value[index]) {
+                // Current field has a value: clear it, stay on this field
+                newValue[index] = '';
+                onChange(newValue);
+            } else if (index > 0) {
+                // Current field is empty: clear previous and move back
+                newValue[index - 1] = '';
+                onChange(newValue);
+                inputRefs.current[index - 1]?.focus();
+            }
         }
     };
 
@@ -57,6 +73,7 @@ export default function OTPInput({ value, onChange, length = 6 }: OTPInputProps)
                     selectTextOnFocus
                     autoFocus={index === 0}
                     placeholder="0"
+                    placeholderTextColor={Colors.otpPlaceholder}
                 />
             ))}
         </View>
@@ -70,12 +87,12 @@ const styles = StyleSheet.create({
         width: '100%',
     },
     otpBox: {
-        width: 48,
-        height: 56,
+        width: 51,
+        height: 62,
         paddingHorizontal: 0,
         textAlign: 'center',
-        fontSize: 22,
-        fontFamily: Fonts.semiBold,
+        fontSize: 24,
+        fontFamily: Fonts.medium,
         borderRadius: 12,
     },
 });

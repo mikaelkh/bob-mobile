@@ -3,12 +3,14 @@ import {
     StyleSheet,
     Text,
     TouchableOpacity,
+    View,
     type StyleProp,
     type ViewStyle,
 } from 'react-native';
 import ChevronIcon from '../../../assets/svgs/ChevronIcon';
 import { Colors } from '../../constants/colors';
 import { Fonts } from '../../constants/fonts';
+import { Typography } from '../../constants/typography';
 import SelectBottomSheet from '../Sheets/SelectBottomSheet';
 
 export interface SelectOption {
@@ -17,19 +19,25 @@ export interface SelectOption {
 }
 
 interface SelectProps {
+    label?: string;
     options: SelectOption[];
     value?: string;
     placeholder?: string;
     onValueChange?: (value: string) => void;
+    onDone?: () => void;
+    centerOptions?: boolean;
     style?: StyleProp<ViewStyle>;
     title?: string;
 }
 
 const Select: React.FC<SelectProps> = ({
+    label,
     options,
     value,
     placeholder = 'Select...',
     onValueChange,
+    onDone,
+    centerOptions,
     style,
     title = 'Select',
 }) => {
@@ -39,47 +47,51 @@ const Select: React.FC<SelectProps> = ({
 
     return (
         <>
-            <TouchableOpacity
-                activeOpacity={0.7}
-                style={[styles.select, style]}
-                onPress={() => setIsOpen(true)}
-            >
-                <Text
-                    style={[
-                        styles.selectText,
-                        !selectedOption && styles.placeholderText,
-                    ]}
-                    numberOfLines={1}
+            <View style={styles.container}>
+                {label && <Text style={styles.label}>{label}</Text>}
+                <TouchableOpacity
+                    activeOpacity={0.7}
+                    style={[styles.select, style]}
+                    onPress={() => setIsOpen(true)}
                 >
-                    {selectedOption?.label ?? placeholder}
-                </Text>
-                <ChevronIcon color={Colors.text} />
-            </TouchableOpacity>
+                    <Text
+                        style={[
+                            styles.selectText,
+                            !selectedOption && styles.placeholderText,
+                        ]}
+                        numberOfLines={1}
+                    >
+                        {selectedOption?.label ?? placeholder}
+                    </Text>
+                    <ChevronIcon color={Colors.text} />
+                </TouchableOpacity>
+            </View>
 
-            {isOpen && (
-                <SelectBottomSheet<SelectOption>
-                    data={options}
-                    title={title}
-                    searchable={false}
-                    snapPoints={['35%', '50%']}
-                    keyExtractor={(item) => item.value}
-                    renderItem={(item) => (
-                        <Text
-                            style={[
-                                styles.optionText,
-                                item.value === value && styles.optionTextSelected,
-                            ]}
-                        >
-                            {item.label}
-                        </Text>
-                    )}
-                    onSelect={(selected) => {
-                        onValueChange?.(selected.value);
-                        setIsOpen(false);
-                    }}
-                    onClose={() => setIsOpen(false)}
-                />
-            )}
+            <SelectBottomSheet<SelectOption>
+                visible={isOpen}
+                data={options}
+                title={title}
+                searchable={false}
+                centerOptions={centerOptions}
+                snapPoints={['50%', '80%']}
+                keyExtractor={(item) => item.value}
+                renderItem={(item) => (
+                    <Text
+                        style={[
+                            styles.optionText,
+                            item.value === value && styles.optionTextSelected,
+                        ]}
+                    >
+                        {item.label}
+                    </Text>
+                )}
+                onSelect={(selected) => {
+                    onValueChange?.(selected.value);
+                    setIsOpen(false);
+                    onDone?.();
+                }}
+                onClose={() => setIsOpen(false)}
+            />
         </>
     );
 };
@@ -87,6 +99,13 @@ const Select: React.FC<SelectProps> = ({
 export default Select;
 
 const styles = StyleSheet.create({
+    container: {
+        gap: 8,
+    },
+    label: {
+        ...Typography.label,
+        color: Colors.placeholder,
+    },
     select: {
         height: 52,
         borderWidth: 1,
