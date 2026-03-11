@@ -1,7 +1,7 @@
 import React, { forwardRef, useState } from 'react';
 import { StyleSheet, TextInput, type TextInputProps } from 'react-native';
 import { Colors } from '../../constants/colors';
-import { Fonts } from '../../constants/fonts';
+import { Typography } from '../../constants/typography';
 
 const Input = forwardRef<TextInput, TextInputProps>(({ style, onFocus, onBlur, ...rest }, ref) => {
     const [isFocused, setIsFocused] = useState(false);
@@ -36,11 +36,10 @@ const styles = StyleSheet.create({
         height: 52,
         borderWidth: 1,
         borderColor: Colors.border,
-        borderRadius: 8,
+        borderRadius: 12,
         width: '100%',
-        paddingHorizontal: 16,
-        fontSize: 16,
-        fontFamily: Fonts.regular,
+        paddingHorizontal: 13,
+        ...Typography.inputText,
         color: Colors.text,
         backgroundColor: Colors.inputBackground,
     },

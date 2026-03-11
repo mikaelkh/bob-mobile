@@ -16,6 +16,8 @@ interface SelectBottomSheetProps<T> {
     onSelect: (item: T) => void;
     /** Called when the sheet is dismissed */
     onClose: () => void;
+    /** Whether the sheet is visible (controls present/dismiss) */
+    visible?: boolean;
     /** Title displayed at the top of the sheet */
     title?: string;
     /** Placeholder text for the search input */
@@ -36,6 +38,7 @@ export default function SelectBottomSheet<T>({
     data,
     onSelect,
     onClose,
+    visible = false,
     title = 'Select',
     searchPlaceholder = 'Search...',
     keyExtractor,
@@ -53,9 +56,13 @@ export default function SelectBottomSheet<T>({
     );
 
     useEffect(() => {
-        Keyboard.dismiss();
-        bottomSheetRef.current?.present();
-    }, []);
+        if (visible) {
+            Keyboard.dismiss();
+            bottomSheetRef.current?.present();
+        } else {
+            bottomSheetRef.current?.dismiss();
+        }
+    }, [visible]);
 
     const filtered = useMemo(() => {
         if (!search || !filterFn) return data;

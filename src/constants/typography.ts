@@ -4,8 +4,9 @@ import { Fonts } from './fonts';
 export const Typography = {
     /** Screen titles — "Welcome To BOB Finance", "Enter Verification Code" */
     h1: {
-        fontSize: 28,
-        fontFamily: Fonts.bold,
+        fontSize: 24,
+        fontFamily: Fonts.semiBold,
+        lineHeight: 28
     } as TextStyle,
 
     /** Page titles — "Verify Your Information" */
@@ -22,9 +23,9 @@ export const Typography = {
 
     /** Descriptive text — "Please enter your mobile number…" */
     subtitle: {
-        fontSize: 15,
+        fontSize: 16,
         fontFamily: Fonts.regular,
-        lineHeight: 22,
+        lineHeight: 20,
     } as TextStyle,
 
     /** Default body text — input values, general text */
@@ -39,6 +40,12 @@ export const Typography = {
         fontFamily: Fonts.semiBold,
     } as TextStyle,
 
+    /** Input placeholders & inline input values — country codes, phone hints */
+    inputText: {
+        fontSize: 14,
+        fontFamily: Fonts.medium,
+    } as TextStyle,
+
     /** Field labels — "First Name", "ID Number" */
     label: {
         fontSize: 14,
@@ -49,6 +56,13 @@ export const Typography = {
     caption: {
         fontSize: 14,
         fontFamily: Fonts.regular,
+    } as TextStyle,
+
+    /** Small text — footer notes, resend timers, helper hints */
+    small: {
+        fontSize: 12,
+        fontFamily: Fonts.regular,
+        lineHeight: 28,
     } as TextStyle,
 
     /** Tappable links — "Get Help", "Resend Code" */

@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View, type ViewStyle } from 'react-native';
 import { Colors } from '../../constants/colors';
-import { Fonts } from '../../constants/fonts';
+import { Typography } from '../../constants/typography';
 
 export interface Country {
     countryCode: string;
@@ -25,7 +25,7 @@ export default function CountryCodePicker({
         <TouchableOpacity
             style={[styles.container, style]}
             onPress={onPress}
-            activeOpacity={0.7}
+            activeOpacity={0.9}
         >
             <View style={styles.flagContainer}>
                 <Text style={styles.flag}>{country.flag}</Text>
@@ -40,27 +40,23 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         height: 52,
-        paddingHorizontal: 16,
+        paddingHorizontal: 13,
         borderWidth: 1,
         borderColor: Colors.border,
-        borderRadius: 8,
+        borderRadius: 12,
         backgroundColor: Colors.inputBackground,
-        gap: 12,
+        gap: 13,
     },
     flagContainer: {
-        width: 32,
-        height: 32,
-        borderRadius: 16,
         overflow: 'hidden',
         alignItems: 'center',
         justifyContent: 'center',
     },
     flag: {
-        fontSize: 28,
+        fontSize: 20,
     },
     code: {
-        fontSize: 16,
-        fontFamily: Fonts.regular,
+        ...Typography.inputText,
         color: Colors.placeholder,
     },
 });

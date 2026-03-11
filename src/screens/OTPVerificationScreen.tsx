@@ -5,6 +5,7 @@ import type { RootStackParamList } from '../../App';
 import OTPInput from '../components/UI/OTPInput';
 import { Colors } from '../constants/colors';
 import { Fonts } from '../constants/fonts';
+import { Layout } from '../constants/layout';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'OTPVerification'>;
 
@@ -61,7 +62,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: Colors.background,
-        paddingHorizontal: 24,
+        paddingHorizontal: Layout.screenPaddingHorizontal,
         paddingTop: 80,
         paddingBottom: 40,
     },

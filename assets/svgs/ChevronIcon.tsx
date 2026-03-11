@@ -4,10 +4,10 @@ import Svg, { Path, SvgProps } from "react-native-svg";
 type Direction = "up" | "down" | "left" | "right";
 
 const rotationMap: Record<Direction, string> = {
-    down: "0",
-    up: "180",
-    right: "-90",
-    left: "90",
+    down: "0deg",
+    up: "180deg",
+    right: "-90deg",
+    left: "90deg",
 };
 
 interface ChevronIconProps extends SvgProps {
@@ -27,7 +27,7 @@ export default function ChevronIcon({
             height={height}
             viewBox="0 0 14 8"
             fill="none"
-            rotation={Number(rotationMap[dir])}
+            style={{ transform: [{ rotate: rotationMap[dir] }] }}
             {...rest}
         >
             <Path
