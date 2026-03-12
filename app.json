@@ -29,6 +29,18 @@
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "54cf282d-f089-4fc7-8b9e-12f666371b1f"
+      }
+    },
+    "owner": "mikaelkh99",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/54cf282d-f089-4fc7-8b9e-12f666371b1f"
+    }
   }
 }

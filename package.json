@@ -19,6 +19,7 @@
     "expo-linear-gradient": "~55.0.8",
     "expo-splash-screen": "~55.0.10",
     "expo-status-bar": "~55.0.4",
+    "expo-updates": "~55.0.13",
     "libphonenumber-js": "^1.12.39",
     "react": "19.2.0",
     "react-native": "0.83.2",
