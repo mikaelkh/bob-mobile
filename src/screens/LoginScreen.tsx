@@ -92,7 +92,7 @@ export default function LoginScreen({ navigation }: Props) {
 
 
             {/* ── Header (stays fixed) ── */}
-            <View style={[styles.header, { paddingTop: insets.top + 10 }]}>
+            <View style={[styles.header, { paddingTop: insets.top + 5 }]}>
                 <BackButton disabled />
 
                 <TouchableOpacity
