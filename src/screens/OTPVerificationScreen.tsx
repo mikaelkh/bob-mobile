@@ -1,8 +1,8 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { parsePhoneNumber, type CountryCode } from 'libphonenumber-js';
+import { parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { KeyboardAwareScrollView, type KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import CheckBadgeIcon from '../../assets/svgs/CheckBadgeIcon';
 import BackButton from '../components/UI/BackButton';
@@ -22,7 +22,7 @@ type Props = NativeStackScreenProps<RootStackParamList, 'OTPVerification'>;
 
 export default function OTPVerificationScreen({ navigation, route }: Props) {
     const insets = useSafeAreaInsets();
-    const scrollRef = useRef<KeyboardAwareScrollViewRef>(null);
+    const scrollRef = useRef<React.ComponentRef<typeof KeyboardAwareScrollView>>(null);
     const [otpCode, setOtpCode] = useState<string[]>(Array(6).fill(''));
     const [secondsLeft, setSecondsLeft] = useState(RESEND_COOLDOWN);
     const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -32,7 +32,7 @@ export default function OTPVerificationScreen({ navigation, route }: Props) {
     const formattedPhone = useMemo(() => {
         if (!phoneNumber) return '';
         try {
-            const parsed = parsePhoneNumber(phoneNumber, countryCode);
+            const parsed = parsePhoneNumberFromString(phoneNumber, { defaultCountry: countryCode });
             return parsed?.formatInternational() ?? phoneNumber;
         } catch {
             return phoneNumber;
@@ -63,7 +63,7 @@ export default function OTPVerificationScreen({ navigation, route }: Props) {
     // Ensure layout is lifted when keyboard opens via autoFocus on initial navigation
     useEffect(() => {
         const timer = setTimeout(() => {
-            scrollRef.current?.assureFocusedInputVisible();
+            scrollRef.current?.scrollToEnd({ animated: true });
         }, 500);
         return () => clearTimeout(timer);
     }, []);
