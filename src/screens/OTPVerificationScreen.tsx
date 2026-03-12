@@ -87,11 +87,11 @@ export default function OTPVerificationScreen({ navigation, route }: Props) {
 
     return (
         <View style={styles.container}>
-            <StatusBar barStyle="light-content" />
+            <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
             {/* ── Dots pattern overlay ── */}
             <DotsPattern style={styles.dotsPattern} />
             {/* ── Header ── */}
-            <View style={[styles.header, { paddingTop: insets.top }]}>
+            <View style={[styles.header, { paddingTop: insets.top + 10 }]}>
                 <BackButton onPress={() => navigation.goBack()} />
 
                 <View style={styles.progressContainer}>

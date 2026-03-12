@@ -126,9 +126,9 @@ export default function VerifyInformationScreen({ navigation }: Props) {
 
     return (
         <View style={styles.container}>
-            <StatusBar barStyle="light-content" />
+            <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
             {/* ── Header ── */}
-            <Animated.View style={[styles.header, { paddingTop: insets.top, paddingBottom: 10 }, headerAnimatedStyle]}>
+            <Animated.View style={[styles.header, { paddingTop: insets.top + 10, paddingBottom: 10 }, headerAnimatedStyle]}>
                 <BackButton onPress={() => navigation.goBack()} style={backButtonAnimatedStyle} />
 
                 <View style={styles.progressContainer}>

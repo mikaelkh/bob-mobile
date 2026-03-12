@@ -87,7 +87,7 @@ export default function LoginScreen({ navigation }: Props) {
 
     return (
         <View style={styles.container}>
-            <StatusBar barStyle="light-content" />
+            <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
 
 
 
