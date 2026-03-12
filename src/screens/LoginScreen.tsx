@@ -115,6 +115,7 @@ export default function LoginScreen({ navigation }: Props) {
                 keyboardShouldPersistTaps="handled"
                 bounces={false}
                 overScrollMode="never"
+                showsVerticalScrollIndicator={false}
             >
                 {/* ── Background image section ── */}
                 <View style={styles.imageWrapper}>

@@ -110,6 +110,7 @@ export default function OTPVerificationScreen({ navigation, route }: Props) {
                 keyboardShouldPersistTaps="handled"
                 bounces={false}
                 overScrollMode="never"
+                showsVerticalScrollIndicator={false}
             >
                 <View>
                     <CheckBadgeIcon width={60} height={60} />
