@@ -1,11 +1,12 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { parsePhoneNumber, type CountryCode } from 'libphonenumber-js';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { KeyboardAwareScrollView, type KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import CheckBadgeIcon from '../../assets/svgs/CheckBadgeIcon';
 import BackButton from '../components/UI/BackButton';
+import DotsPattern from '../components/UI/DotsPattern';
 import NextButton from '../components/UI/NextButton';
 import OTPInput from '../components/UI/OTPInput';
 import ProgressBar from '../components/UI/ProgressBar';
@@ -86,14 +87,9 @@ export default function OTPVerificationScreen({ navigation, route }: Props) {
 
     return (
         <View style={styles.container}>
+            <StatusBar barStyle="light-content" />
             {/* ── Dots pattern overlay ── */}
-            <View pointerEvents='none' style={styles.dotsPattern}>
-                <Image
-                    source={require('../../assets/images/bg-dots-pattern.png')}
-                    style={{ width: '100%', height: '100%' }}
-                    resizeMode='cover'
-                />
-            </View>
+            <DotsPattern style={styles.dotsPattern} />
             {/* ── Header ── */}
             <View style={[styles.header, { paddingTop: insets.top }]}>
                 <BackButton onPress={() => navigation.goBack()} />
@@ -259,12 +255,8 @@ const styles = StyleSheet.create({
     },
 
     dotsPattern: {
-        position: 'absolute',
         left: -61,
         top: -206,
-        width: 514,
-        height: 514,
-        zIndex: 0,
     },
 
 });

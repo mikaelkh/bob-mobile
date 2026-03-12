@@ -21,6 +21,7 @@ import BackButton from '../components/UI/BackButton';
 import CountryCodePicker, {
     type Country,
 } from '../components/UI/CountryCodePicker';
+import DotsPattern from '../components/UI/DotsPattern';
 import Input from '../components/UI/Input';
 import NextButton from '../components/UI/NextButton';
 import { Colors } from '../constants/colors';
@@ -46,13 +47,18 @@ export default function LoginScreen({ navigation }: Props) {
     const [phoneError, setPhoneError] = useState('');
     const phoneInputRef = useRef<TextInput>(null);
 
+    const phoneRef = useRef(phone);
+    phoneRef.current = phone;
+    const formattedPhoneRef = useRef(formattedPhone);
+    formattedPhoneRef.current = formattedPhone;
+
     const handlePhoneChange = useCallback((text: string) => {
         let digits = text.replace(/[^\d]/g, '');
 
         // If the text got shorter (user is deleting) but the digit count
         // didn't change, a formatting character (e.g. parenthesis) was removed.
         // Drop one more digit so the deletion feels natural.
-        if (text.length < formattedPhone.length && digits.length === phone.length && digits.length > 0) {
+        if (text.length < formattedPhoneRef.current.length && digits.length === phoneRef.current.length && digits.length > 0) {
             digits = digits.slice(0, -1);
         }
 
@@ -60,7 +66,7 @@ export default function LoginScreen({ navigation }: Props) {
         if (phoneError) setPhoneError('');
         const formatter = new AsYouType(country.countryCode as CountryCode);
         setFormattedPhone(formatter.input(digits));
-    }, [country.countryCode, formattedPhone, phone]);
+    }, [country.countryCode, phoneError]);
 
     const countryRenderItem = useMemo(
         () => (item: Country) => (
@@ -99,17 +105,11 @@ export default function LoginScreen({ navigation }: Props) {
             </View>
 
             {/* ── Dots pattern overlay ── */}
-            <View pointerEvents='none' style={styles.dotsPattern}>
-                <Image
-                    source={require('../../assets/images/bg-dots-pattern.png')}
-                    style={{ width: '100%', height: '100%' }}
-                    resizeMode='cover'
-                />
-            </View>
+            <DotsPattern style={styles.dotsPattern} />
 
             {/* ── Entire scrollable layout ── */}
             <KeyboardAwareScrollView
-                style={{ flex: 1 }}
+                style={styles.scrollView}
                 contentContainerStyle={styles.scrollContent}
                 bottomOffset={phoneError ? 170 : 150}
                 keyboardShouldPersistTaps="handled"
@@ -235,11 +235,8 @@ const styles = StyleSheet.create({
 
     /* ── Dots pattern ── */
     dotsPattern: {
-        position: 'absolute',
         left: -311,
         top: 287,
-        width: 514,
-        height: 514,
     },
 
     /* ── Header ── */
@@ -262,6 +259,9 @@ const styles = StyleSheet.create({
     },
 
     /* ── Scroll content ── */
+    scrollView: {
+        flex: 1,
+    },
     scrollContent: {
         flexGrow: 1,
     },

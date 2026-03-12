@@ -6,11 +6,12 @@ import { Colors } from '../../constants/colors';
 
 interface NextButtonProps extends TouchableOpacityProps { }
 
-export default function NextButton({ style, ...rest }: NextButtonProps) {
+export default function NextButton({ style, disabled, ...rest }: NextButtonProps) {
     return (
         <TouchableOpacity
             activeOpacity={0.8}
-            style={[styles.container, style]}
+            style={[styles.container, disabled && styles.disabled, style]}
+            disabled={disabled}
             {...rest}
         >
             <LinearGradient
@@ -48,5 +49,8 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.buttonBackground,
         alignItems: 'center',
         justifyContent: 'center',
+    },
+    disabled: {
+        opacity: 0.4,
     },
 });

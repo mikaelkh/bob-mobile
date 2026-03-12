@@ -1,12 +1,13 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useCallback, useRef, useState } from 'react';
-import { Image, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
 import { KeyboardAwareScrollView, KeyboardStickyView } from 'react-native-keyboard-controller';
 import Animated, { interpolateColor, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import InfoBadgeIcon from '../../assets/svgs/InfoBadgeIcon';
 import BackButton from '../components/UI/BackButton';
 import Button from '../components/UI/Button';
+import DotsPattern from '../components/UI/DotsPattern';
 import Input from '../components/UI/Input';
 import ProgressBar from '../components/UI/ProgressBar';
 import Select from '../components/UI/Select';
@@ -125,6 +126,7 @@ export default function VerifyInformationScreen({ navigation }: Props) {
 
     return (
         <View style={styles.container}>
+            <StatusBar barStyle="light-content" />
             {/* ── Header ── */}
             <Animated.View style={[styles.header, { paddingTop: insets.top, paddingBottom: 10 }, headerAnimatedStyle]}>
                 <BackButton onPress={() => navigation.goBack()} style={backButtonAnimatedStyle} />
@@ -146,13 +148,7 @@ export default function VerifyInformationScreen({ navigation }: Props) {
                 bottomOffset={200}
             >
                 {/* ── Dots pattern overlay ── */}
-                <View pointerEvents='none' style={styles.dotsPattern}>
-                    <Image
-                        source={require('../../assets/images/bg-dots-pattern.png')}
-                        style={{ width: '100%', height: '100%' }}
-                        resizeMode='cover'
-                    />
-                </View>
+                <DotsPattern style={styles.dotsPattern} />
 
                 {/* ── Hero ── */}
                 <View style={styles.content}>
@@ -370,9 +366,9 @@ export default function VerifyInformationScreen({ navigation }: Props) {
             </KeyboardAwareScrollView>
 
             {/* ── Footer ── */}
-            <KeyboardStickyView offset={{ closed: 0, opened: 12 }} style={{ zIndex: 10 }}>
+            <KeyboardStickyView offset={{ closed: 0, opened: 12 }} style={styles.stickyView}>
                 <View style={[styles.footer, { paddingBottom: insets.bottom + 10 }]}>
-                    <Button variant='primary' onPress={() => { }}>
+                    <Button variant='primary' onPress={() => Alert.alert('Success', 'Your information has been submitted successfully.')}>
                         Continue
                     </Button>
                 </View>
@@ -488,11 +484,11 @@ const styles = StyleSheet.create({
     },
 
     dotsPattern: {
-        position: 'absolute',
         left: -61,
         top: -206,
-        width: 514,
-        height: 514,
-        zIndex: 0,
+    },
+
+    stickyView: {
+        zIndex: 10,
     },
 });
